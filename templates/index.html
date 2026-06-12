@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🛡️ PhishShield AI</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">🛡 PhishShield AI</div>
+
+        <ul class="nav-links">
+            <li><a href="#">Home</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#how">How It Works</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <h1>
+                Detect Phishing URLs <span>Instantly</span>
+            </h1>
+
+            <p>
+                AI-powered cybersecurity platform that identifies
+                suspicious URLs and helps users stay protected from
+                phishing attacks.
+            </p>
+
+            <form action="/predict" method="POST" class="analyze-form">
+
+                <input
+                    type="text"
+                    name="url"
+                    placeholder="Paste a URL here..."
+                    required
+                >
+
+                <button type="submit">
+                    Analyze URL
+                </button>
+
+            </form>
+            {% if prediction %}
+            <div class="result-card">
+
+                <h2>🛡️ NewsArmor Security Report</h2>
+
+                <div class="report-item">
+                    <strong>Analyzed URL:</strong><br>
+                    {{ url }}
+                </div>
+
+                <div class="report-item">
+                    <strong>Status:</strong><br>
+                    {{ prediction }}
+                </div>
+
+                <div class="report-item">
+                    <strong>Threat Level:</strong><br>
+                    {{ threat_level }}
+                </div>
+
+                <div class="report-item">
+                    <strong>Safe Score:</strong><br>
+                    {{ safe_score }}%
+                </div>
+
+                <div class="report-item">
+                    <strong>Phishing Score:</strong><br>
+                    {{ phishing_score }}%
+                </div>
+
+            </div>
+            {% endif %}
+
+        </div>
+
+    </section>
+
+    <section id="features" class="features">
+
+        <h2>Features</h2>
+
+        <div class="feature-grid">
+
+            <div class="card">
+                <h3>🔒 Secure Detection</h3>
+                <p>
+                    Analyze URLs using machine learning techniques.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>⚡ Instant Analysis</h3>
+                <p>
+                    Get results within seconds.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>📊 Risk Score</h3>
+                <p>
+                    Understand how dangerous a URL is.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section id="how" class="how-it-works">
+
+        <h2>How It Works</h2>
+
+        <div class="steps">
+
+            <div class="step">
+                <h3>1</h3>
+                <p>Paste URL</p>
+            </div>
+
+            <div class="step">
+                <h3>2</h3>
+                <p>AI Analysis</p>
+            </div>
+
+            <div class="step">
+                <h3>3</h3>
+                <p>Risk Report</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <footer>
+        <p>© 2026 NewsArmor. Built with Flask & Machine Learning.</p>
+    </footer>
+
+</body>
+</html>
